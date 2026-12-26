@@ -3,6 +3,15 @@
 A self-hosted LaTeX editor for a home server or a small group. Write in the browser, compile
 with `latexmk`, and see the PDF next to your source.
 
+## Screenshots
+
+| | Light | Dark |
+|---|---|---|
+| **Projects** | ![Projects page, light theme](docs/light-projects.png) | ![Projects page, dark theme](docs/dark-projects.png) |
+| **Editor** | ![Editor, light theme](docs/light-editor.png) | ![Editor, dark theme](docs/dark-editor.png) |
+
+## Features
+
 - Accounts, projects and colour-coded tags
 - File tree with inline rename, drag and drop, uploads and an image viewer
 - CodeMirror 6 editor with LaTeX highlighting and context-aware autocomplete
