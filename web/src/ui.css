@@ -1,0 +1,343 @@
+/* ---------- icon buttons ---------- */
+
+button.tool {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border-color: transparent;
+}
+
+button.tool:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--border);
+}
+
+button.tool.bold {
+  font-weight: 800;
+}
+
+button.tool.italic {
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+
+#download:not(:disabled):hover {
+  color: var(--leaf-ink);
+  border-color: var(--leaf);
+}
+
+/* ---------- menu bar menus ---------- */
+
+.menu-wrap {
+  position: relative;
+}
+
+.menu-title {
+  padding: 4px 10px;
+  background: none;
+  border-color: transparent;
+}
+
+.menu-wrap.open > .menu-title {
+  background: var(--active);
+}
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 80;
+  display: none;
+  min-width: 240px;
+  padding: 4px 0;
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+
+.menu-wrap.open > .menu-panel {
+  display: block;
+}
+
+.menu-panel.sub {
+  top: -5px;
+  left: 100%;
+}
+
+.menu-item.has-sub:hover > .menu-panel.sub {
+  display: block;
+}
+
+.menu-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px 5px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.menu-item:hover {
+  background: var(--hover);
+}
+
+.menu-item.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.menu-check {
+  text-align: center;
+  color: var(--accent-ink);
+}
+
+.menu-short {
+  padding-left: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--border);
+}
+
+/* ---------- editor toolbar ---------- */
+
+#editor-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px;
+  background: var(--frame);
+  border-bottom: 1px solid var(--border);
+}
+
+.tsep {
+  width: 1px;
+  height: 18px;
+  margin: 0 6px;
+  background: var(--border);
+}
+
+/* ---------- popups (floating menus under a button) ---------- */
+
+.popup {
+  position: fixed;
+  z-index: 90;
+  min-width: 160px;
+  max-height: 80vh;
+  padding: 6px;
+  overflow: auto;
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+
+.popup-item {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 4px;
+}
+
+.popup-item:hover {
+  background: var(--hover);
+}
+
+.popup-title {
+  margin: 4px 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sym-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 32px);
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.sym {
+  height: 30px;
+  padding: 0;
+  font-size: 15px;
+  background: none;
+  border-color: transparent;
+}
+
+.sym:hover {
+  background: var(--hover);
+  border-color: var(--border);
+}
+
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 20px);
+  gap: 3px;
+  padding: 2px;
+}
+
+.tcell {
+  width: 20px;
+  height: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.tcell.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- dialogs ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.dialog {
+  width: min(500px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-body {
+  padding: 12px 14px 14px;
+}
+
+.dialog input[type="text"],
+.dialog select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.dlg-field {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.dlg-field > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dlg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dlg-hint {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dlg-note {
+  min-height: 18px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dlg-note.bad {
+  color: var(--error);
+}
+
+.dlg-list {
+  max-height: 200px;
+  margin: 8px 0;
+  padding: 4px 8px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.dlg-check {
+  display: block;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.dlg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.dlg-tab.active {
+  color: var(--accent-text);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.dlg-pane {
+  min-height: 80px;
+}
+
+.dlg-pane select[size] {
+  height: auto;
+}
+
+table.stats {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.stats th {
+  padding: 4px 8px 4px 0;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+}
+
+table.stats td {
+  padding: 4px 0;
+  font-weight: 600;
+  text-align: right;
+}

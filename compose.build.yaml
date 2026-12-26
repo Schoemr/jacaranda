@@ -1,0 +1,7 @@
+services:
+  jacaranda:
+    image: jacaranda:${TEX_VARIANT:-slim}
+    build:
+      context: .
+      args:
+        TEX_VARIANT: ${TEX_VARIANT:-slim}

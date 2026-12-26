@@ -1,0 +1,435 @@
+:root {
+  /* Fallback colours (Jacaranda Light) until the selected theme is applied. */
+  --bg: #efe8f6;
+  --frame: #ffffff;
+  --panel: #f5f1fa;
+  --border: #cfc2df;
+  --preview-bg: #eef3f8;
+  --text: #1f1a24;
+  --muted: #575060;
+  --accent: #8b63b5;
+  --accent-strong: #7a5a9e;
+  --accent-hover: #654786;
+  --accent-ink: #4b2478;
+  --accent-text: #ffffff;
+  --active: #e4d7f3;
+  --hover: #f1ebf8;
+  --leaf: #5f8047;
+  --leaf-ink: #3f6b2a;
+  --leaf-wash: #e7efdf;
+  --error: #a30d0d;
+  --warn: #7a4b00;
+  --diff-add: #5f804733;
+  --diff-del: #a30d0d1f;
+
+  --ed-bg: #ffffff;
+  --ed-text: #000000;
+  --ed-caret: #000000;
+  --ed-select: #d9c8ec;
+  --ed-match-soft: #ebe1f6;
+  --ed-line: #9673b912;
+  --ed-gutter-bg: #faf8fc;
+  --ed-gutter-text: #6e6678;
+  --ed-gutter-active: #1f1a24;
+  --ed-match: #fff0a8;
+  --ed-match-strong: #ffc94d;
+  --ed-nomatch: #ffd0d0;
+
+  --syn-cmd: #0000ff;
+  --syn-brace: #036a07;
+  --syn-math: #a31515;
+  --syn-ref: #001080;
+  --syn-num: #8a3b00;
+  --syn-comment: #5f5868;
+  --syn-error: #d10000;
+
+  /* set from Settings > Appearance */
+  --ed-font-size: 14px;
+  --ed-font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --ed-line-height: 1.4;
+
+  accent-color: var(--accent-strong);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dragging {
+  user-select: none;
+  cursor: col-resize;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--accent-text);
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button.icon {
+  padding: 0 5px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+button.icon:hover {
+  color: var(--text);
+}
+
+/* ---------- menu bar ---------- */
+
+#menubar {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--frame);
+  border-bottom: 1px solid var(--border);
+}
+
+#menus {
+  display: flex;
+}
+
+#filename {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px;
+  overflow: hidden;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- panes ---------- */
+
+#body {
+  display: flex;
+  min-height: 0;
+}
+
+#sidebar {
+  display: flex;
+  flex: 0 0 var(--side-w, 240px);
+  flex-direction: column;
+  min-width: 0;
+  background: var(--frame);
+  border-right: 1px solid var(--border);
+}
+
+#center {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 220px;
+  min-height: 0;
+}
+
+#preview {
+  flex: 0 0 var(--pdf-w, 45%);
+  max-width: 70%;
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+  background: var(--preview-bg);
+}
+
+.resizer {
+  flex: 0 0 5px;
+  margin: 0 -2px;
+  position: relative;
+  z-index: 5;
+  cursor: col-resize;
+}
+
+.resizer:hover,
+.resizer.drag {
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+#body[data-side="0"] #sidebar,
+#body[data-side="0"] #rz-side,
+#body[data-mode="editor"] #preview,
+#body[data-mode="editor"] #rz-pdf,
+#body[data-mode="pdf"] #center,
+#body[data-mode="pdf"] #rz-pdf {
+  display: none;
+}
+
+#body[data-mode="pdf"] #preview {
+  flex: 1 1 0;
+  max-width: none;
+}
+
+/* ---------- file tree ---------- */
+
+#tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+#tree-title {
+  padding: 3px 4px;
+  font-weight: 600;
+  background: none;
+  border-color: transparent;
+}
+
+#tree {
+  flex: 1;
+  padding: 4px 0;
+  overflow: auto;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.row.active {
+  background: var(--active);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.row.binary {
+  color: var(--muted);
+  cursor: default;
+}
+
+.row .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- editor ---------- */
+
+#editor-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  background: var(--ed-bg);
+}
+
+#editor {
+  position: absolute;
+  inset: 0;
+}
+
+#editor .cm-editor {
+  height: 100%;
+  background: var(--ed-bg);
+  color: var(--ed-text);
+}
+
+#editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+#editor .cm-scroller {
+  font-family: var(--ed-font-family);
+  font-size: var(--ed-font-size);
+  line-height: var(--ed-line-height);
+}
+
+#empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+}
+
+/* ---------- problems panel ---------- */
+
+#problems {
+  flex: none;
+  max-height: 40vh;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+#problems-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  font-weight: 600;
+}
+
+#problems-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+}
+
+.problem {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 2px 8px;
+  padding: 5px 12px;
+  border-left: 3px solid transparent;
+}
+
+.problem.error {
+  border-left-color: var(--error);
+}
+
+.problem.warning {
+  border-left-color: var(--warn);
+}
+
+.problem.box {
+  border-left-color: var(--muted);
+}
+
+.problem.jump {
+  cursor: pointer;
+}
+
+.problem.jump:hover {
+  background: var(--hover);
+}
+
+.problem .where {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font: 12px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.problem .msg {
+  overflow-wrap: anywhere;
+}
+
+.problem .ctx {
+  grid-column: 2;
+  color: var(--muted);
+  font: 12px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#log {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font: 12px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+/* ---------- preview ---------- */
+
+#preview canvas {
+  display: block;
+  margin: 0 auto 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(43 36 51 / 0.25);
+}
+
+#pdf-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+}
+
+#status {
+  padding: 4px 12px;
+  min-height: 26px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+#status.error {
+  color: var(--error);
+}

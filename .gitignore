@@ -1,0 +1,23 @@
+# build output
+target/
+node_modules/
+web/dist/
+
+# local data: accounts, projects and their git history
+/data/
+app/data/
+app/project/
+*.db
+*.db-wal
+*.db-shm
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

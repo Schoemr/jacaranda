@@ -1,0 +1,202 @@
+#history {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100vw);
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  box-shadow: -4px 0 16px rgb(43 36 51 / 0.25);
+}
+
+#history .h-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--frame);
+}
+
+#history .h-commit {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 4px;
+}
+
+#history #h-msg {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+#history #h-msg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+#history .h-muted {
+  padding: 2px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#history .h-muted.error {
+  color: var(--error);
+}
+
+#history .h-empty {
+  padding: 12px;
+}
+
+#history #h-note {
+  min-height: 18px;
+}
+
+#history #h-list {
+  flex: none;
+  max-height: 35%;
+  overflow: auto;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+#history .h-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+#history .h-row:hover {
+  background: var(--hover);
+}
+
+#history .h-row.active {
+  background: var(--active);
+  border-left-color: var(--accent);
+}
+
+#history .h-row.working .h-row-title {
+  font-style: italic;
+}
+
+#history .h-row-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#history .h-row-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#history #h-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#history .h-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+#history #h-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#history #h-files {
+  flex: none;
+  max-height: 25%;
+  overflow: auto;
+  padding: 0 12px 6px;
+}
+
+#history .h-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+#history .h-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 12px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+#history .badge {
+  display: inline-block;
+  width: 18px;
+  text-align: center;
+  border-radius: 3px;
+  font: 600 11px/18px ui-monospace, Consolas, monospace;
+  color: #fff;
+}
+
+#history .badge.added {
+  background: var(--leaf);
+}
+
+#history .badge.modified {
+  background: #9a6700;
+}
+
+#history .badge.deleted {
+  background: #d1242f;
+}
+
+/* the diff is a work surface, so it stays on the editor colour */
+#history #h-patch {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  background: var(--ed-bg);
+  color: var(--ed-text);
+  font: 12px/1.45 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+#history #h-patch div {
+  padding: 0 12px;
+  white-space: pre;
+}
+
+#history #h-patch .add {
+  background: var(--diff-add);
+}
+
+#history #h-patch .del {
+  background: var(--diff-del);
+}
+
+#history #h-patch .hunk {
+  color: var(--accent-ink);
+}
+
+#history #h-patch .meta {
+  color: var(--muted);
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jacaranda petal pen nib">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9a0ee"/>
+      <stop offset="0.55" stop-color="#8d6bd1"/>
+      <stop offset="1" stop-color="#55398f"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(40 256 256)">
+    <path d="M256 478 C238 420 150 340 148 272 C147 232 178 214 172 182 C166 160 118 148 122 108 C126 72 164 80 178 62 C196 36 232 44 256 66 C280 44 316 36 334 62 C348 80 386 72 390 108 C394 148 346 160 340 182 C334 214 365 232 364 272 C362 340 274 420 256 478 Z" fill="url(#petal)"/>
+    <path d="M256 66 C280 44 316 36 334 62 C348 80 386 72 390 108 C394 148 346 160 340 182 C334 214 365 232 364 272 C362 340 274 420 256 478 Z" fill="#ffffff" opacity="0.14"/>
+    <path d="M256 92 C292 150 296 220 256 282 C216 220 220 150 256 92 Z" fill="#e9defc" opacity="0.6"/>
+    <path d="M252 288 L260 288 L257 468 L255 468 Z" fill="#ffffff"/>
+    <circle cx="256" cy="284" r="22" fill="#ffffff"/>
+  </g>
+</svg>

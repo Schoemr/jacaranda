@@ -1,0 +1,157 @@
+/* ---------- header ---------- */
+
+#tree-head {
+  padding: 4px 6px 4px 10px;
+}
+
+#tree-head .tree-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#tree-title {
+  padding: 3px 2px;
+  font-weight: 700;
+}
+
+/* ---------- rows ---------- */
+
+#tree {
+  outline: none;
+  user-select: none;
+}
+
+#tree .row {
+  position: relative;
+  justify-content: flex-start;
+  gap: 4px;
+  min-height: 26px;
+  padding-right: 4px;
+}
+
+/* Vertical guide lines, one per level of nesting. */
+#tree .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 15px;
+  width: calc(var(--depth, 0) * 16px);
+  background: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px 16px);
+  pointer-events: none;
+}
+
+#tree .row.selected {
+  background: var(--hover);
+}
+
+#tree .row.active {
+  background: var(--active);
+}
+
+#tree .row.root {
+  padding-left: 8px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+
+#tree .row.root::before {
+  display: none;
+}
+
+#tree .row.root.selected {
+  background: var(--active);
+}
+
+#tree .chev {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+#tree .chev svg {
+  transition: transform 0.12s;
+}
+
+#tree .chev.open svg {
+  transform: rotate(90deg);
+}
+
+#tree .chev.none svg {
+  display: none;
+}
+
+#tree .ico {
+  flex: none;
+  display: grid;
+  color: var(--muted);
+}
+
+#tree .ico.dir {
+  color: var(--accent-ink);
+}
+
+#tree .label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#tree .row .more {
+  flex: none;
+  margin-left: auto;
+  opacity: 0;
+}
+
+#tree .row:hover .more,
+#tree .row.root .more,
+#tree .row.selected .more {
+  opacity: 1;
+}
+
+/* ---------- right-click menu ---------- */
+
+.ctx-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 220px;
+  padding: 4px;
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+}
+
+.ctx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 4px;
+}
+
+.ctx-item:hover {
+  background: var(--hover);
+}
+
+.ctx-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ctx-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border);
+}

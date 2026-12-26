@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Jacaranda</title>
+  </head>
+  <body>
+    <div id="auth-screen" hidden></div>
+    <div id="projects-screen" hidden></div>
+
+    <div id="app" hidden>
+      <header id="menubar">
+        <button id="go-home" class="tool" title="All projects"></button>
+        <button id="open-settings" class="tool" title="Settings" data-icon="settings"></button>
+        <nav id="menus"></nav>
+        <span id="filename">No file open</span>
+        <span id="buttons">
+          <button id="mode-toggle" title="Switch between the editor and the PDF">PDF</button>
+          <button id="save" title="Save (Ctrl+S)">Save</button>
+          <button id="download" class="tool" title="Download PDF" data-icon="download" disabled></button>
+          <button id="open-history" class="tool" title="Version history" data-icon="history"></button>
+          <button id="compile" class="primary" title="Compile (Ctrl+Enter)">Compile</button>
+        </span>
+      </header>
+
+      <div id="body">
+        <nav id="rail">
+          <button id="rail-files" class="rail-btn active" title="File tree"></button>
+          <button id="rail-search" class="rail-btn" title="Search all projects"></button>
+        </nav>
+        <aside id="sidebar">
+          <div id="tree-head">
+            <button id="tree-title" title="Collapse or expand all folders">File tree</button>
+            <span class="tree-tools">
+              <button id="tree-plus" class="tool" title="New file, new folder or upload" data-icon="plus"></button>
+              <button id="tree-sort" class="tool" title="Sort"></button>
+              <button id="tree-close" class="tool" title="Hide the sidebar"></button>
+            </span>
+          </div>
+          <div id="tree"></div>
+          <div id="search-panel" hidden>
+            <div class="sp-box">
+              <input id="search-input" type="search" placeholder="Search all projects" maxlength="100" autocomplete="off" spellcheck="false" />
+            </div>
+            <div id="search-results"></div>
+          </div>
+        </aside>
+        <div id="rz-side" class="resizer" title="Drag to resize (double-click to reset)"></div>
+
+        <section id="center">
+          <div id="editor-toolbar" hidden></div>
+          <div id="editor-wrap">
+            <div id="editor" hidden></div>
+            <div id="empty">Select a file from the tree, or create one.</div>
+            <div id="image-view" hidden></div>
+          </div>
+          <section id="problems" hidden>
+            <div id="problems-head">
+              <span id="problems-summary"></span>
+              <span id="problems-actions">
+                <button id="toggle-boxes" hidden></button>
+                <button id="toggle-raw">Raw log</button>
+                <button id="close-problems" class="icon" title="Hide">✕</button>
+              </span>
+            </div>
+            <div id="problems-list"></div>
+            <pre id="log" hidden></pre>
+          </section>
+        </section>
+
+        <div id="rz-pdf" class="resizer" title="Drag to resize (double-click to reset)"></div>
+        <section id="preview">
+          <div id="pdf-empty">Press Compile to build your document.</div>
+        </section>
+      </div>
+
+      <footer id="status"></footer>
+    </div>
+    <input type="file" id="file-input" multiple hidden />
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>

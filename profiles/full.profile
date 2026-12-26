@@ -1,0 +1,9 @@
+selected_scheme scheme-full
+TEXDIR /opt/texlive
+TEXMFLOCAL /opt/texlive/texmf-local
+TEXMFSYSCONFIG /opt/texlive/texmf-config
+TEXMFSYSVAR /opt/texlive/texmf-var
+instopt_adjustpath 0
+instopt_letter 0
+tlpdbopt_install_docfiles 0
+tlpdbopt_install_srcfiles 0

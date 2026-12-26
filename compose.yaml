@@ -1,0 +1,24 @@
+name: jacaranda
+
+services:
+  jacaranda:
+    image: schoemr/jacaranda:${TAG:-slim}
+    init: true # reaps stray latex processes and makes `docker compose stop` instant
+    restart: unless-stopped
+    ports:
+      # Reachable from every device on your network. Put it behind HTTPS (see README).
+      # Only this machine: "127.0.0.1:${PORT:-3000}:3000"
+      - "${PORT:-3000}:3000"
+    environment:
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    volumes:
+      - latex-data:/data
+      # To use a visible folder instead of the volume, swap the line above for:
+      # - ./data:/data
+
+volumes:
+  latex-data:
+    name: jacaranda-data

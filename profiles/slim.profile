@@ -1,0 +1,15 @@
+selected_scheme scheme-basic
+TEXDIR /opt/texlive
+TEXMFLOCAL /opt/texlive/texmf-local
+TEXMFSYSCONFIG /opt/texlive/texmf-config
+TEXMFSYSVAR /opt/texlive/texmf-var
+collection-latexrecommended 1
+collection-fontsrecommended 1
+collection-mathscience 1
+collection-pictures 1
+collection-bibtexextra 1
+collection-binextra 1
+instopt_adjustpath 0
+instopt_letter 0
+tlpdbopt_install_docfiles 0
+tlpdbopt_install_srcfiles 0

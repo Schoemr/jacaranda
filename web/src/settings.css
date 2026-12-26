@@ -1,0 +1,263 @@
+/* ---------- fallback syntax colours (the themes set these too) ---------- */
+
+:root {
+  --syn-preamble: #0000ff;
+  --syn-package: #1a6478;
+  --syn-envcmd: #af00db;
+  --syn-envname: #1a6478;
+  --syn-doc: #af00db;
+  --syn-section: #795e26;
+  --syn-bracket: #036a07;
+}
+
+:root[data-theme="dark"] {
+  --syn-preamble: #79b8ff;
+  --syn-package: #5fd4c4;
+  --syn-envcmd: #d7a1ff;
+  --syn-envname: #5fd4c4;
+  --syn-doc: #d7a1ff;
+  --syn-section: #f2d27a;
+  --syn-bracket: #8fdb7c;
+}
+
+/* ---------- classes applied in the editor ---------- */
+/* The `*` selectors win even if the base highlighter wraps the text in its own span. */
+
+#editor .cm-tex-preamble, #editor .cm-tex-preamble * { color: var(--syn-preamble) !important; }
+#editor .cm-tex-package, #editor .cm-tex-package * { color: var(--syn-package) !important; }
+#editor .cm-tex-envcmd, #editor .cm-tex-envcmd * {
+  color: var(--syn-envcmd) !important;
+  font-weight: 600 !important;
+}
+#editor .cm-tex-envname, #editor .cm-tex-envname * {
+  color: var(--syn-envname) !important;
+  font-weight: 600 !important;
+}
+#editor .cm-tex-doc, #editor .cm-tex-doc * {
+  color: var(--syn-doc) !important;
+  font-weight: 600 !important;
+}
+#editor .cm-tex-section, #editor .cm-tex-section * {
+  color: var(--syn-section) !important;
+  font-weight: 600 !important;
+}
+#editor .cm-tex-ref, #editor .cm-tex-ref * { color: var(--syn-ref) !important; }
+#editor .cm-tex-brace, #editor .cm-tex-brace * { color: var(--syn-brace) !important; }
+#editor .cm-tex-bracket, #editor .cm-tex-bracket * { color: var(--syn-bracket) !important; }
+
+/* ---------- editor surfaces ---------- */
+/* CodeMirror's own light/dark defaults are more specific than a normal theme rule,
+   so these use !important to make the theme colours always apply. */
+
+#editor .cm-selectionLayer .cm-selectionBackground {
+  background: var(--ed-select) !important;
+}
+#editor .cm-selectionMatch {
+  background-color: var(--ed-match-soft) !important;
+}
+#editor .cm-activeLine {
+  background-color: var(--ed-line) !important; /* must be transparent, or it hides the selection */
+}
+#editor .cm-gutters {
+  background-color: var(--ed-gutter-bg) !important;
+  color: var(--ed-gutter-text) !important;
+  border: none !important;
+  border-right: 1px solid var(--border) !important;
+}
+#editor .cm-activeLineGutter {
+  background-color: var(--active) !important;
+  color: var(--ed-gutter-active) !important;
+}
+#editor .cm-cursor,
+#editor .cm-dropCursor {
+  border-left-color: var(--ed-caret) !important;
+}
+#editor .cm-matchingBracket {
+  background-color: var(--ed-match) !important;
+  outline: none !important;
+}
+#editor .cm-nonmatchingBracket {
+  background-color: var(--ed-nomatch) !important;
+}
+#editor .cm-searchMatch {
+  background-color: var(--ed-match) !important;
+}
+#editor .cm-searchMatch.cm-searchMatch-selected {
+  background-color: var(--ed-match-strong) !important;
+}
+
+/* ---------- settings pop-up ---------- */
+
+#settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.25);
+}
+
+#settings {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 94vw);
+  height: min(640px, 86vh);
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+}
+
+#settings .s-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#settings .s-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+#settings .s-nav {
+  display: flex;
+  flex: 0 0 190px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+#settings .s-nav button {
+  padding: 7px 10px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 5px;
+}
+
+#settings .s-nav button:hover {
+  background: var(--hover);
+}
+
+#settings .s-nav button.active {
+  font-weight: 600;
+  background: var(--active);
+}
+
+#settings .s-content {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px 24px;
+  overflow: auto;
+}
+
+#settings .s-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+#settings hr {
+  margin: 14px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+#settings .s-field {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+#settings .s-hint {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#settings .s-pad {
+  padding: 4px 10px 8px;
+}
+
+#settings .s-actions {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+#settings .s-group {
+  margin: 10px 0;
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#settings .s-group > summary {
+  padding: 8px 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#settings .s-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px 92px 24px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 10px;
+}
+
+#settings .s-rule {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 34px 92px 24px;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+}
+
+#settings input[type="color"] {
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#settings input[type="text"],
+#settings input[type="number"],
+#settings select,
+#settings textarea {
+  min-width: 0;
+  padding: 3px 6px;
+  color: var(--text);
+  background: var(--frame);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 12px ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+#settings select,
+#settings input[type="number"] {
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#settings textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+#settings .bad {
+  border-color: var(--error) !important;
+}
