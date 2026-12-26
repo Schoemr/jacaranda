@@ -7,8 +7,8 @@ with `latexmk`, and see the PDF next to your source.
 
 | | Light | Dark |
 |---|---|---|
-| **Projects** | ![Projects page, light theme](docs/light-projects.png) | ![Projects page, dark theme](docs/dark-projects.png) |
-| **Editor** | ![Editor, light theme](docs/light-editor.png) | ![Editor, dark theme](docs/dark-editor.png) |
+| **Projects** | ![Projects page, light theme](docs/Jacaranda%20light%20projects.png) | ![Projects page, dark theme](docs/Jacaranda%20dark%20projects.png) |
+| **Editor** | ![Editor, light theme](docs/Jacaranda%20light%20editor.png) | ![Editor, dark theme](docs/Jacaranda%20dark%20editor.png) |
 
 ## Features
 
